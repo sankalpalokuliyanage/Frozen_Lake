@@ -7,6 +7,7 @@ from pathlib import Path
 
 from agents import QLearningAgent, RandomAgent
 from training import Session, evaluate
+from visualization import report
 
 
 def save_history(path, rows):
@@ -51,6 +52,7 @@ def main():
     except ValueError as exc:
         parser.error(str(exc))
     if history:
+        report(out / "report.svg", agent, history, tests, slippery, args.shaped)
         save_history(out / "training.csv", history)
         with (out / "q_table.csv").open("w", newline="") as f:
             writer = csv.writer(f)
